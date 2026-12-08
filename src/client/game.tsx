@@ -142,7 +142,6 @@ const SettingsScreen = ({ settings, save, back, onDeleted }: { settings: Setting
         {flag('assisted', 'Assisted search', 'Marks where traces are and lists them as buttons. No penalty.')}
         {flag('reducedMotion', 'Reduce motion', 'Stops glowing and pulsing.')}
         {flag('dyslexia', 'Dyslexia-friendly text', 'A more legible font with wider spacing.')}
-        {flag('relaxedTimers', 'Relaxed timing', 'Toasts and messages stay on screen longer.')}
       </div>
       <div className="panel col">
         <h2>Your data</h2>
