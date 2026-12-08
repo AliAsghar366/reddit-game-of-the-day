@@ -4,6 +4,7 @@ import {
   context,
   navigateTo,
   requestExpandedMode,
+  showLoginPrompt,
   showShareSheet,
   showToast,
 } from '@devvit/web/client';
@@ -61,4 +62,10 @@ export const share = async (text: string): Promise<void> => {
 export const openUrl = (url: string): void => {
   if (onReddit()) navigateTo(url);
   else globalThis.open(url, '_blank', 'noopener');
+};
+
+/** Reddit's login prompt. The page reloads after login; /api/init then merges guest progress. */
+export const login = (): void => {
+  if (onReddit()) showLoginPrompt();
+  else toast('Login is only available on Reddit. Use ?user=name in the local harness.');
 };

@@ -2,7 +2,7 @@
 import { useEffect, useRef, useState, type ReactNode } from 'react';
 import type { LeaderboardData, Line, TheoryData } from '../../shared/types';
 import { ApiError, get, post } from '../api';
-import { toast } from '../platform';
+import { login, toast } from '../platform';
 
 export const Beams = ({ n }: { n: number }) => (
   <span className="beams" aria-label={`${n} of 3 beams`}>
@@ -88,7 +88,12 @@ export const TheoryBoard = ({ day, loggedIn }: { day: number; loggedIn: boolean 
           );
         })}
       </div>
-      {!loggedIn && !t.counts && <p className="muted">Log in to Reddit to vote. Results open once you vote or the day passes.</p>}
+      {!loggedIn && !t.counts && (
+        <p className="muted">
+          Log in to vote; your game data is saved to your account. Results open once you vote or the day passes.{' '}
+          <button className="small" onClick={login}>Log in</button>
+        </p>
+      )}
     </div>
   );
 };

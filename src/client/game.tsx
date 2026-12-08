@@ -5,7 +5,7 @@ import { createRoot } from 'react-dom/client';
 import type { CaseState, EndingId, InitData, KeystoneId, Settings } from '../shared/types';
 import { DEFAULT_SETTINGS } from '../shared/types';
 import { ApiError, get, post } from './api';
-import { toast } from './platform';
+import { login, toast } from './platform';
 import { Level } from './components/Level';
 import { Beams, Dialog } from './components/ui';
 
@@ -25,7 +25,12 @@ const Home = ({ init, open, go }: { init: InitData; open: (d: number) => void; g
     <header className="panel">
       <h1>AFTERLIGHT</h1>
       <p className="muted">Merrow Island. A keeper vanished in 1979. The merrowite walls still hold what they saw.</p>
-      {init.user.guest && <p className="msg">You are playing as a guest. Log in to Reddit to vote, join the leaderboard and keep your progress for good.</p>}
+      {init.user.guest && (
+        <div className="msg row">
+          <span style={{ flex: 1 }}>You are playing as a guest. Log in to save your case file and streak to your account, vote, and join the leaderboard. Your progress so far comes with you.</span>
+          <button className="small" onClick={login}>Log in</button>
+        </div>
+      )}
       <div className="stats">
         <div><b>{init.profile.streak}</b>Streak</div>
         <div><b>{init.profile.beamsTotal}</b>Beams</div>
