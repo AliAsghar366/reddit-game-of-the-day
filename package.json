@@ -1,0 +1,50 @@
+{
+  "private": true,
+  "name": "afterlight-case",
+  "version": "0.1.0",
+  "type": "module",
+  "scripts": {
+    "build": "vite build",
+    "dev": "devvit playtest",
+    "deploy": "npm run check && devvit upload",
+    "launch": "npm run deploy && devvit publish",
+    "login": "devvit login",
+    "check": "npm run test:types && npm run test:unit && npm run validate:content",
+    "lint": "eslint 'src/**/*.{ts,tsx}'",
+    "test:types": "tsc --build",
+    "test:unit": "vitest run",
+    "validate:content": "tsx tools/validate-content.ts",
+    "local": "vite build && tsx tools/local-server.ts",
+    "e2e": "tsx tests/e2e.ts"
+  },
+  "engines": {
+    "node": ">=22.12.0"
+  },
+  "dependencies": {
+    "@devvit/start": "0.15.7",
+    "@devvit/web": "0.15.7",
+    "@hono/node-server": "2.1.11",
+    "devvit": "0.15.7",
+    "hono": "5.0.0",
+    "react": "19.3.1",
+    "react-dom": "19.3.1"
+  },
+  "devDependencies": {
+    "@eslint/js": "10.0.1",
+    "@types/node": "^24.13.3",
+    "@types/react": "19.3.1",
+    "@types/react-dom": "19.3.0",
+    "@vitejs/plugin-react": "6.3.1",
+    "eslint": "10.15.0",
+    "eslint-plugin-react-hooks": "7.1.1",
+    "eslint-plugin-react-refresh": "0.5.8",
+    "globals": "17.15.0",
+    "playwright": "^1.63.0",
+    "prettier": "3.10.1",
+    "tsx": "4.23.15",
+    "typescript": "6.0.3",
+    "typescript-eslint": "8.73.0",
+    "vite": "8.4.2",
+    "vitest": "5.1.2"
+  }
+}
