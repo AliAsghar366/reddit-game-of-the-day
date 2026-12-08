@@ -5,6 +5,7 @@ import { createRoot } from 'react-dom/client';
 import type { InitData } from '../shared/types';
 import { get } from './api';
 import { openGame } from './platform';
+import lighthouse from './lighthouse.jpg';
 
 const Tower = () => (
   <svg className="tower" viewBox="0 0 64 96" aria-hidden="true">
@@ -25,7 +26,7 @@ const Splash = () => {
   }, []);
   const day = data?.days.find((d) => d.day === data.postDay);
   return (
-    <main className="splash">
+    <main className="splash" style={{ backgroundImage: `linear-gradient(rgba(8,12,22,0.25), rgba(8,12,22,0.7)), url(${lighthouse})` }}>
       <Tower />
       <h1 className="title">AFTERLIGHT</h1>
       {error && <p className="muted">{error}</p>}

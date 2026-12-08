@@ -90,8 +90,10 @@ p { margin: 0.35em 0; }
   display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 0.6em;
   text-align: center; padding: 1em;
   background: radial-gradient(ellipse at 50% 0%, rgba(246, 196, 83, 0.25), transparent 60%), var(--bg);
+  background-size: cover; background-position: center;
 }
-.splash .tower { width: 64px; height: 96px; }
+.splash .tower { display: none; }
+.splash .title { text-shadow: 0 2px 16px rgba(0, 0, 0, 0.8); }
 .splash .title { font-size: 2em; letter-spacing: 0.3em; font-weight: 800; margin: 0; }
 .splash .day { color: var(--beam); font-weight: 700; }
 
