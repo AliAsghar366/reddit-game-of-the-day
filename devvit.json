@@ -4,33 +4,79 @@
   "post": {
     "dir": "dist/client",
     "entrypoints": {
-      "default": { "inline": true, "entry": "splash.html", "height": "tall" },
-      "game": { "entry": "game.html" }
+      "default": {
+        "inline": true,
+        "entry": "splash.html",
+        "height": "tall"
+      },
+      "game": {
+        "entry": "game.html"
+      }
     }
   },
-  "server": { "dir": "dist/server", "entry": "index.cjs" },
+  "server": {
+    "dir": "dist/server",
+    "entry": "index.cjs"
+  },
   "permissions": {
     "redis": true,
-    "reddit": { "enable": true, "scope": "user" },
-    "http": { "enable": false }
+    "reddit": {
+      "enable": true,
+      "scope": "user"
+    },
+    "http": {
+      "enable": false
+    }
   },
   "menu": {
     "items": [
-      { "label": "AFTERLIGHT: post today's case", "description": "Create the post for today's day (if it does not exist).", "location": "subreddit", "forUserType": "moderator", "endpoint": "/internal/menu/post-today" },
-      { "label": "AFTERLIGHT: post a specific day", "description": "Create the post for an unlocked day.", "location": "subreddit", "forUserType": "moderator", "endpoint": "/internal/menu/day-post" },
-      { "label": "AFTERLIGHT: season settings", "description": "Season start date and demo unlock.", "location": "subreddit", "forUserType": "moderator", "endpoint": "/internal/menu/season" }
+      {
+        "label": "AFTERLIGHT: post today's case",
+        "description": "Create the post for today's day (if it does not exist).",
+        "location": "subreddit",
+        "forUserType": "moderator",
+        "endpoint": "/internal/menu/post-today"
+      },
+      {
+        "label": "AFTERLIGHT: post a specific day",
+        "description": "Create the post for an unlocked day.",
+        "location": "subreddit",
+        "forUserType": "moderator",
+        "endpoint": "/internal/menu/day-post"
+      },
+      {
+        "label": "AFTERLIGHT: season settings",
+        "description": "Season start date and demo unlock.",
+        "location": "subreddit",
+        "forUserType": "moderator",
+        "endpoint": "/internal/menu/season"
+      }
     ]
   },
   "forms": {
     "seasonForm": "/internal/form/season-submit",
     "dayPostForm": "/internal/form/day-post-submit"
   },
-  "triggers": { "onAppInstall": "/internal/triggers/on-app-install" },
+  "triggers": {
+    "onAppInstall": "/internal/triggers/on-app-install"
+  },
   "scheduler": {
     "tasks": {
-      "daily-post": { "endpoint": "/internal/scheduler/daily-post", "cron": "1 0 * * *" },
-      "privacy-sweep": { "endpoint": "/internal/scheduler/privacy-sweep", "cron": "17 3 * * *" }
+      "daily-post": {
+        "endpoint": "/internal/scheduler/daily-post",
+        "cron": "1 0 * * *"
+      },
+      "privacy-sweep": {
+        "endpoint": "/internal/scheduler/privacy-sweep",
+        "cron": "17 3 * * *"
+      }
     }
   },
-  "scripts": { "dev": "vite build --watch", "build": "vite build" }
+  "scripts": {
+    "dev": "vite build --watch",
+    "build": "vite build"
+  },
+  "marketingAssets": {
+    "icon": "assets/icon.png"
+  }
 }
