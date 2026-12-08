@@ -8,7 +8,8 @@ sc.render.engine = 'CYCLES'
 sc.cycles.device = 'CPU'
 sc.cycles.samples = 96
 sc.cycles.use_denoising = True
-sc.render.resolution_x, sc.render.resolution_y = (1600, 900) if MODE=='hero' else (1024, 1024)
+sc.render.resolution_x, sc.render.resolution_y = (1600, 900) if MODE=='hero' else ((1280,720) if MODE=='trailer' else (1024, 1024))
+if MODE=='trailer': sc.cycles.samples=40
 sc.view_settings.view_transform = 'AgX'
 sc.view_settings.look = 'AgX - Punchy'
 
@@ -194,7 +195,7 @@ def vol_beam(az, length=80, spread=0.10):
     nt.links.new(tr.outputs[0],mx.inputs[1]); nt.links.new(em.outputs[0],mx.inputs[2]); nt.links.new(mx.outputs[0],o_.inputs[0])
     o.data.materials.append(m); o.visible_shadow=False
     return o
-if MODE=='hero':
+if MODE in ('hero','trailer'):
     vol_beam(-62); vol_beam(118)
 else:
     vol_beam(-62)
@@ -203,7 +204,7 @@ else:
 bpy.ops.object.camera_add(); cam=bpy.context.object; sc.camera=cam
 def aim(cam, target):
     d=Vector(target)-cam.location; cam.rotation_euler=d.to_track_quat('-Z','Y').to_euler()
-if MODE=='hero':
+if MODE in ('hero','trailer'):
     cam.location=(-6,-46,6); cam.data.lens=30; aim(cam,(0.5,0,9.2))
 else:
     cam.location=(-3,-36,5); cam.data.lens=34; aim(cam,(0,0,8.5))
@@ -223,6 +224,30 @@ try:
     print('COMPOSITOR OK')
 except Exception as ex:
     print('COMPOSITOR FAIL',ex)
+
+if MODE=='trailer':
+    N=168; sc.frame_start=1; sc.frame_end=N; sc.render.fps=24
+    em=bpy.data.objects.new('Spin',None); sc.collection.objects.link(em); em.location=(0,0,1.3+12.7)
+    for o in list(bpy.data.objects):
+        if o.name.startswith('Beam') or (o.type=='LIGHT' and o.data.type=='SPOT'):
+            mw=o.matrix_world.copy(); o.parent=em; o.matrix_parent_inverse=em.matrix_world.inverted()
+    em.rotation_euler=(0,0,0); em.keyframe_insert('rotation_euler',frame=1)
+    em.rotation_euler=(0,0,math.radians(-300)); em.keyframe_insert('rotation_euler',frame=N)
+    for fc in em.animation_data.action.layers[0].strips[0].channelbags[0].fcurves if hasattr(em.animation_data.action,'layers') else em.animation_data.action.fcurves:
+        for kp in fc.keyframe_points: kp.interpolation='LINEAR'
+    # camera: slow push-in and rise with slight arc
+    tgt=bpy.data.objects.new('Tgt',None); sc.collection.objects.link(tgt); tgt.location=(0.5,0,9.2)
+    c=cam.constraints.new('TRACK_TO'); c.target=tgt; c.track_axis='TRACK_NEGATIVE_Z'; c.up_axis='UP_Y'
+    cam.location=(-6,-46,6); cam.keyframe_insert('location',frame=1)
+    cam.location=(8,-27,10); cam.keyframe_insert('location',frame=N)
+    tgt.location=(0.5,0,9.2); tgt.keyframe_insert('location',frame=1)
+    tgt.location=(0.3,0,11.2); tgt.keyframe_insert('location',frame=N)
+    cam.data.dof.focus_distance=40
+    sc.render.image_settings.file_format='PNG'
+    sc.render.filepath=OUT+'/f_'
+    bpy.ops.render.render(animation=True)
+    sys.exit(0)
+
 sc.render.filepath=OUT; sc.render.image_settings.file_format='PNG'
 bpy.ops.render.render(write_still=True)
 if MODE=='hero':
