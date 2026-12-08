@@ -2,11 +2,10 @@
 import { serve } from '@hono/node-server';
 import { context, createServer, getServerPort, reddit, redis } from '@devvit/web/server';
 import { createApp } from './app';
-import type { RedisLike } from './core/store';
 
 const app = createApp({
-  // The Devvit Redis client implements every method RedisLike needs.
-  redis: redis as unknown as RedisLike,
+  // The Devvit Redis client satisfies RedisLike structurally; the compiler checks this assignment.
+  redis,
   ctx: () => {
     const pd = context.postData as { day?: unknown } | undefined;
     return {
