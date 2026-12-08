@@ -8,8 +8,11 @@ sc.render.engine = 'CYCLES'
 sc.cycles.device = 'CPU'
 sc.cycles.samples = 96
 sc.cycles.use_denoising = True
+import os
+SHOT=os.environ.get('SHOT','')
 sc.render.resolution_x, sc.render.resolution_y = (1600, 900) if MODE=='hero' else ((1280,720) if MODE=='trailer' else (1024, 1024))
 if MODE=='trailer': sc.cycles.samples=40
+if MODE=='shot': sc.render.resolution_x, sc.render.resolution_y = 1920,1080; sc.cycles.samples=64
 sc.view_settings.view_transform = 'AgX'
 sc.view_settings.look = 'AgX - Punchy'
 
@@ -195,7 +198,7 @@ def vol_beam(az, length=80, spread=0.10):
     nt.links.new(tr.outputs[0],mx.inputs[1]); nt.links.new(em.outputs[0],mx.inputs[2]); nt.links.new(mx.outputs[0],o_.inputs[0])
     o.data.materials.append(m); o.visible_shadow=False
     return o
-if MODE in ('hero','trailer'):
+if MODE in ('hero','trailer','shot'):
     vol_beam(-62); vol_beam(118)
 else:
     vol_beam(-62)
@@ -204,11 +207,14 @@ else:
 bpy.ops.object.camera_add(); cam=bpy.context.object; sc.camera=cam
 def aim(cam, target):
     d=Vector(target)-cam.location; cam.rotation_euler=d.to_track_quat('-Z','Y').to_euler()
-if MODE in ('hero','trailer'):
+SH={'crystals':((7,-13,2.2),(4.5,-3,3.2),45),'lamp':((5,-17,13.2),(0,0,13.6),55),'wide':((-34,-38,13),(0,0,7),24),'low':((-3,-19,1.0),(0,0,10.5),24),'beam':((-2,-12,14.2),(9,-30,13),28)}
+if MODE=='shot':
+    l,t,ln=SH[SHOT]; cam.location=l; cam.data.lens=ln; aim(cam,t)
+elif MODE in ('hero','trailer'):
     cam.location=(-6,-46,6); cam.data.lens=30; aim(cam,(0.5,0,9.2))
 else:
     cam.location=(-3,-36,5); cam.data.lens=34; aim(cam,(0,0,8.5))
-cam.data.dof.use_dof=True; cam.data.dof.focus_distance=44; cam.data.dof.aperture_fstop=8
+cam.data.dof.use_dof=True; cam.data.dof.focus_distance=(Vector(SH[SHOT][1])-Vector(SH[SHOT][0])).length if MODE=='shot' else 44; cam.data.dof.aperture_fstop=8
 
 # glow via compositor (Blender 5 API), best effort
 try:

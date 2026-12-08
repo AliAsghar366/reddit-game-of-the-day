@@ -158,8 +158,12 @@ const playDay = async (page: Page, day: number) => {
   return { beams, text };
 };
 
-const browser = await chromium.launch();
-const page = await browser.newPage({ viewport: { width: 760, height: 900 } });
+const VIDEO = process.env.VIDEO; // set to a folder to record the run (used for the trailer)
+const browser = await chromium.launch(VIDEO ? { slowMo: 140 } : {});
+const page = await browser.newPage({
+  viewport: { width: 760, height: 900 },
+  ...(VIDEO ? { recordVideo: { dir: VIDEO, size: { width: 760, height: 900 } } } : {}),
+});
 const errors: string[] = [];
 page.on('pageerror', (e) => errors.push(e.message));
 page.on('console', (m) => m.type() === 'error' && errors.push(m.text()));
